@@ -5,6 +5,8 @@ let rim = null, syl = null, ljud = null, fly = null, flash = 0, mood = 'calm';
 // Skolappar's snippet (kotten.js from skolappar.org): anonymous counts of rounds for class mode
 const report = (name, value) => window.skolappar?.event(name, value);
 let firstTry = 0; // questions in this game right at the first try
+// each game draws from a shuffled deck, so a word does not come back in the same game
+let deck = [];
 
 function toMenu() {
   screen = 'menu'; rim = null; syl = null; ljud = null; fly = null; round = 0;
@@ -14,14 +16,14 @@ function toMenu() {
 function startRimma() {
   screen = 'rimma'; round = 0; rim = null; syl = null; fly = null;
   firstTry = 0; report('round_start');
+  deck = shuffle(PAIRS.slice());
   nextRimma();
 }
 
 function nextRimma() {
   round++;
   if (round > 6) { if (screen !== 'done') report('round_done', Math.round(firstTry * 100 / 6)); screen = 'done'; mood = 'happy'; chime(); say('p-bra', { now: true }); return; }
-  const pairs = shuffle(PAIRS.slice());
-  const pair = pairs[0];
+  const pair = deck[(round - 1) % deck.length];
   const target = pair[0], answer = pair[1];
   const others = ALL_WORDS.filter(function (w) { return w !== target && w !== answer; });
   shuffle(others);
@@ -54,14 +56,16 @@ function pickRimma(i) {
 function startStavelse() {
   screen = 'stavelse'; round = 0; syl = null; rim = null; fly = null;
   firstTry = 0; report('round_start');
+  // a few one-clap words and all the longer ones, so every basket is used (12 of the 18 words have one clap)
+  const ones = shuffle(SYL_WORDS.filter(function (w) { return WORDS[w].syl === 1; })).slice(0, 3);
+  deck = shuffle(ones.concat(SYL_WORDS.filter(function (w) { return WORDS[w].syl > 1; })));
   nextStavelse();
 }
 
 function nextStavelse() {
   round++;
   if (round > 8) { if (screen !== 'done') report('round_done', Math.round(firstTry * 100 / 8)); screen = 'done'; mood = 'happy'; chime(); say('p-bra', { now: true }); return; }
-  const pool = shuffle(SYL_WORDS.slice());
-  const word = pool[0];
+  const word = deck[(round - 1) % deck.length];
   syl = {
     word: word, drag: false, x: 0, y: 0, dx: 0, dy: 0,
     wrong: -1, wrongT: 0, solved: false, solvedT: 0, pop: 0, placed: -1
@@ -102,15 +106,16 @@ function dropSyl(x, y) {
 function startLjud() {
   screen = 'ljud'; round = 0; ljud = null; rim = null; syl = null; fly = null;
   firstTry = 0; report('round_start');
+  deck = shuffle([].concat.apply([], LJUD_GRUPPER));
   nextLjud();
 }
 
 function nextLjud() {
   round++;
   if (round > 8) { if (screen !== 'done') report('round_done', Math.round(firstTry * 100 / 8)); screen = 'done'; mood = 'happy'; chime(); say('p-bra', { now: true }); return; }
-  const grupp = LJUD_GRUPPER[Math.floor(Math.random() * LJUD_GRUPPER.length)];
-  const par = shuffle(grupp.slice());
-  const target = par[0], answer = par[1];
+  const target = deck[(round - 1) % deck.length];
+  const grupp = LJUD_GRUPPER.find(function (g) { return g.indexOf(target) >= 0; });
+  const answer = shuffle(grupp.filter(function (w) { return w !== target; }))[0];
   const others = ALL_WORDS.filter(function (w) { return grupp.indexOf(w) < 0; });
   shuffle(others);
   const choices = shuffle([answer, others[0], others[1]]);

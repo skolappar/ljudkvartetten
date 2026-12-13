@@ -158,7 +158,8 @@ function drawStavelse() {
   ctx.textAlign = 'center';
   ctx.fillStyle = C.brown;
   ctx.font = 'bold 30px "Trebuchet MS", sans-serif';
-  ctx.fillText('Hur många klappar? Dra kortet till rätt korg.', 500, 78);
+  // between the back button and the stars, so the stars never cover the end of the line
+  ctx.fillText('Hur många klappar? Dra kortet till rätt korg.', 456, 70, 560);
   ctx.restore();
 
   for (let i = 0; i < 3; i++) {
@@ -169,7 +170,7 @@ function drawStavelse() {
   const bx = syl.drag ? syl.x : CARD_HOME_X;
   const by = syl.drag ? syl.y : CARD_HOME_Y;
   const lift = syl.solved ? Math.min(14, syl.solvedT * 30) : (syl.drag ? 10 : 0);
-  drawCard(syl.word, bx, by, CARD_W, CARD_H, { lift: lift, hi: syl.solved });
+  drawCard(syl.word, bx, by, CARD_W, CARD_H, { lift: lift, hi: syl.solved, noDots: !syl.solved });
 }
 
 function drawDone() {

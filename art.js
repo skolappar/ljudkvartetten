@@ -57,8 +57,8 @@ function drawCard(word, x, y, w, h, opts) {
   ctx.fillStyle = C.brown2;
   ctx.fillText(word, w / 2, h * 0.775);
 
-  // prickar = antal stavelser
-  const n = WORDS[word].syl;
+  // prickar = antal stavelser (inte i klapp-leken förrän kortet ligger i rätt korg: då vore svaret givet)
+  const n = opts.noDots ? 0 : WORDS[word].syl;
   for (let i = 0; i < n; i++) {
     ctx.fillStyle = opts.hi ? C.mintDark : 'rgba(74,63,57,.28)';
     ctx.beginPath();
