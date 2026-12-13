@@ -47,7 +47,7 @@ function drawTopBar(withBack) {
   drawStars(stars, 760, 58);
   ctx.save();
   ctx.restore();
-  drawKotten(78, 690, mood, 0.62);
+  drawKotten(70, 690, mood, 0.46); // small Kotten for years 4–6
 }
 
 function drawMenu() {
@@ -62,7 +62,7 @@ function drawMenu() {
   drawMenuButton(55, 205, 300, 355, C.mint, 'rim', 'Rimma');
   drawMenuButton(370, 205, 300, 355, C.coral, 'syl', 'Långt eller kort?');
   drawMenuButton(685, 205, 300, 355, C.plum, 'ljud', 'Första ljudet');
-  drawKotten(66, 668, 'happy', 0.74);
+  drawKotten(62, 668, 'happy', 0.55); // small Kotten for years 4–6
   drawStars(stars, 780, 636);
 }
 
@@ -199,8 +199,7 @@ function drawDone() {
   ctx.lineTo(500 + R * 0.42, 560 - R * 0.16);
   ctx.closePath(); ctx.fill();
   ctx.restore();
-  drawKotten(160, 660, 'happy', 1.0);
-  drawKotten(840, 660, 'happy', 0.85);
+  drawKotten(160, 660, 'happy', 0.62); // one small Kotten on the result (years 4–6)
 }
 
 function draw() {
